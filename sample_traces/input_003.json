@@ -1,0 +1,201 @@
+{
+  "session_id": "sess_54321",
+  "runs": [
+    {
+      "id": "run_200",
+      "name": "user_query",
+      "run_type": "user",
+      "start_time": 1709222600000,
+      "end_time": 1709222600100,
+      "inputs": {
+        "message": "Explain the concept of recursive neural networks with examples"
+      },
+      "outputs": {},
+      "parent_run_id": null
+    },
+    {
+      "id": "run_201",
+      "name": "query_analyzer",
+      "run_type": "llm",
+      "start_time": 1709222600100,
+      "end_time": 1709222601100,
+      "inputs": {
+        "query": "Explain recursive neural networks with examples"
+      },
+      "outputs": {
+        "query_type": "technical_explanation",
+        "key_concepts": ["recursive_neural_networks", "tree_structures", "nlp"],
+        "complexity": "advanced"
+      },
+      "parent_run_id": "run_200",
+      "metadata": {
+        "model": "gpt-4",
+        "tokens": 95
+      }
+    },
+    {
+      "id": "run_202",
+      "name": "retrieve_academic_papers",
+      "run_type": "tool",
+      "tool": "semantic_scholar",
+      "start_time": 1709222601100,
+      "end_time": 1709222602100,
+      "inputs": {
+        "query": "recursive neural networks",
+        "limit": 5
+      },
+      "outputs": {
+        "papers": [
+          {"id": "paper1", "title": "Recursive Deep Models...", "relevance": 0.95},
+          {"id": "paper2", "title": "Tree-Structured LSTM...", "relevance": 0.88}
+        ]
+      },
+      "parent_run_id": "run_201"
+    },
+    {
+      "id": "run_203",
+      "name": "retrieve_code_examples",
+      "run_type": "tool",
+      "tool": "github_search",
+      "start_time": 1709222601200,
+      "end_time": 1709222602200,
+      "inputs": {
+        "query": "recursive neural network implementation",
+        "language": "python"
+      },
+      "outputs": {
+        "repos": [
+          {"url": "github.com/example/recursive-nn", "stars": 450}
+        ]
+      },
+      "parent_run_id": "run_201"
+    },
+    {
+      "id": "run_204",
+      "name": "generate_initial_explanation",
+      "run_type": "llm",
+      "start_time": 1709222602200,
+      "end_time": 1709222606200,
+      "inputs": {
+        "papers": [],
+        "code_examples": [],
+        "prompt": "Explain RvNN with examples from provided sources"
+      },
+      "outputs": {
+        "explanation": "Recursive Neural Networks operate on tree structures..."
+      },
+      "parent_run_id": "run_201",
+      "metadata": {
+        "model": "gpt-4",
+        "tokens": 1250
+      }
+    },
+    {
+      "id": "run_205",
+      "name": "self_evaluation",
+      "run_type": "llm",
+      "start_time": 1709222606200,
+      "end_time": 1709222606700,
+      "inputs": {
+        "explanation": "Recursive Neural Networks operate on tree structures...",
+        "evaluation_criteria": ["accuracy", "clarity", "examples_quality"]
+      },
+      "outputs": {
+        "scores": {
+          "accuracy": 0.85,
+          "clarity": 0.70,
+          "examples_quality": 0.60
+        },
+        "feedback": "Examples need more practical applications, clarity could be improved"
+      },
+      "parent_run_id": "run_204",
+      "metadata": {
+        "model": "gpt-3.5",
+        "tokens": 320
+      }
+    },
+    {
+      "id": "run_206",
+      "name": "refine_with_better_examples",
+      "run_type": "llm",
+      "start_time": 1709222606700,
+      "end_time": 1709222610700,
+      "inputs": {
+        "original": "...",
+        "feedback": "Examples need more practical applications",
+        "prompt": "Rewrite with better, practical examples"
+      },
+      "outputs": {
+        "refined_explanation": "RvNNs are used in sentiment analysis of sentences..."
+      },
+      "parent_run_id": "run_205",
+      "metadata": {
+        "model": "gpt-4",
+        "tokens": 980,
+        "refinement_cycle": 1
+      }
+    },
+    {
+      "id": "run_207",
+      "name": "second_evaluation",
+      "run_type": "llm",
+      "start_time": 1709222610700,
+      "end_time": 1709222611200,
+      "inputs": {
+        "explanation": "RvNNs are used in sentiment analysis..."
+      },
+      "outputs": {
+        "scores": {
+          "accuracy": 0.88,
+          "clarity": 0.85,
+          "examples_quality": 0.90
+        },
+        "feedback": "Much better, consider adding mathematical formulation"
+      },
+      "parent_run_id": "run_206",
+      "metadata": {
+        "model": "gpt-3.5",
+        "tokens": 280
+      }
+    },
+    {
+      "id": "run_208",
+      "name": "add_math_formulation",
+      "run_type": "llm",
+      "start_time": 1709222611200,
+      "end_time": 1709222615200,
+      "inputs": {
+        "current": "...",
+        "request": "Add mathematical formulation"
+      },
+      "outputs": {
+        "final": "Complete explanation with math..."
+      },
+      "parent_run_id": "run_207",
+      "metadata": {
+        "model": "gpt-4",
+        "tokens": 650
+      }
+    },
+    {
+      "id": "run_209",
+      "name": "save_to_knowledge_base",
+      "run_type": "tool",
+      "tool": "database",
+      "start_time": 1709222615200,
+      "end_time": 1709222615700,
+      "inputs": {
+        "content": "Complete explanation...",
+        "tags": ["rvnn", "tutorial", "refined"]
+      },
+      "outputs": {
+        "entry_id": "kb_123",
+        "status": "saved"
+      },
+      "parent_run_id": "run_208",
+      "metadata": {
+        "storage_type": "vector_db"
+      }
+    }
+  ]
+}

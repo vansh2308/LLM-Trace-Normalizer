@@ -1,0 +1,490 @@
+{
+  "spans": [
+    {
+      "span_id": "span_300",
+      "session_id": "sess_77777",
+      "parent_span_id": null,
+      "type": "USER",
+      "span_type": "execution",
+      "name": "user_task",
+      "start_ts": 1709222700000,
+      "end_ts": 1709222700100,
+      "status": "ok",
+      "attributes": {}
+    },
+    {
+      "span_id": "span_301",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_300",
+      "type": "CONTROL",
+      "span_type": "planning",
+      "name": "orchestrator",
+      "start_ts": 1709222700100,
+      "end_ts": 1709222700600,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 500,
+        "parallel_groups": 2,
+        "subtask_count": 5
+      }
+    },
+    {
+      "span_id": "span_302",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_301",
+      "type": "AGENT",
+      "span_type": "execution",
+      "name": "find_venue",
+      "start_ts": 1709222700600,
+      "end_ts": 1709222704600,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 4000,
+        "budget_part": 300
+      }
+    },
+    {
+      "span_id": "span_303",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_301",
+      "type": "AGENT",
+      "span_type": "execution",
+      "name": "find_catering",
+      "start_ts": 1709222700600,
+      "end_ts": 1709222703600,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 3000,
+        "budget_part": 400
+      }
+    },
+    {
+      "span_id": "span_304",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_301",
+      "type": "AGENT",
+      "span_type": "execution",
+      "name": "find_entertainment",
+      "start_ts": 1709222700600,
+      "end_ts": 1709222704600,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 4000,
+        "budget_part": 200
+      }
+    },
+    {
+      "span_id": "span_305",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_301",
+      "type": "AGENT",
+      "span_type": "execution",
+      "name": "create_guest_list",
+      "start_ts": 1709222700600,
+      "end_ts": 1709222701600,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 1000,
+        "guest_count": 4
+      }
+    },
+    {
+      "span_id": "span_306",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_301",
+      "type": "AGENT",
+      "span_type": "verification",
+      "name": "calculate_budget",
+      "start_ts": 1709222700600,
+      "end_ts": 1709222702600,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 2000,
+        "total": 900,
+        "remaining": 100,
+        "warnings": ["catering over budget"]
+      }
+    },
+    {
+      "span_id": "span_307",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_306",
+      "type": "CONTROL",
+      "span_type": "planning",
+      "name": "budget_negotiation",
+      "start_ts": 1709222702600,
+      "end_ts": 1709222704600,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 2000,
+        "adjustments_made": 2
+      }
+    },
+    {
+      "span_id": "span_308",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_307",
+      "type": "AGENT",
+      "span_type": "execution",
+      "name": "adjust_catering",
+      "start_ts": 1709222704600,
+      "end_ts": 1709222705600,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 1000,
+        "adjustment_type": "cost_reduction",
+        "previous_budget": 400,
+        "new_budget": 350
+      }
+    },
+    {
+      "span_id": "span_309",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_307",
+      "type": "AGENT",
+      "span_type": "execution",
+      "name": "adjust_entertainment",
+      "start_ts": 1709222704600,
+      "end_ts": 1709222706600,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 2000,
+        "adjustment_type": "enhancement",
+        "previous_budget": 200,
+        "new_budget": 250
+      }
+    },
+    {
+      "span_id": "span_310",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_307",
+      "type": "AGENT",
+      "span_type": "verification",
+      "name": "recalculate_final",
+      "start_ts": 1709222706600,
+      "end_ts": 1709222707100,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 500,
+        "final_total": 970,
+        "remaining": 30,
+        "feasible": true
+      }
+    },
+    {
+      "span_id": "span_311",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_310",
+      "type": "LLM",
+      "span_type": "finalization",
+      "name": "generate_party_plan",
+      "start_ts": 1709222707100,
+      "end_ts": 1709222711100,
+      "status": "ok",
+      "attributes": {
+        "model": "gpt-4",
+        "tokens": 1150,
+        "latency_ms": 4000
+      }
+    },
+    {
+      "span_id": "span_312",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_311",
+      "type": "USER",
+      "span_type": "execution",
+      "name": "user_feedback_loop",
+      "start_ts": 1709222712100,
+      "end_ts": 1709222712200,
+      "status": "ok",
+      "attributes": {}
+    },
+    {
+      "span_id": "span_313",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_312",
+      "type": "CONTROL",
+      "span_type": "planning",
+      "name": "modify_budget_cycle",
+      "start_ts": 1709222712200,
+      "end_ts": 1709222712700,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 500,
+        "needs_replanning": true
+      }
+    },
+    {
+      "span_id": "span_314",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_313",
+      "type": "CONTROL",
+      "span_type": "planning",
+      "name": "cycle_back_to_planning",
+      "start_ts": 1709222712700,
+      "end_ts": 1709222713200,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 500,
+        "cycle_count": 2,
+        "warning": "approaching_budget_limit"
+      }
+    },
+    {
+      "span_id": "span_315",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_314",
+      "type": "AGENT",
+      "span_type": "execution",
+      "name": "replan_catering",
+      "start_ts": 1709222713200,
+      "end_ts": 1709222716200,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 3000,
+        "adjustment_type": "include_cake",
+        "final_catering_budget": 330
+      }
+    },
+    {
+      "span_id": "span_316",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_315",
+      "type": "LLM",
+      "span_type": "finalization",
+      "name": "final_plan",
+      "start_ts": 1709222716200,
+      "end_ts": 1709222720200,
+      "status": "ok",
+      "attributes": {
+        "model": "gpt-4",
+        "tokens": 980,
+        "latency_ms": 4000,
+        "cycle_count": 2
+      }
+    },
+    {
+      "span_id": "span_317",
+      "session_id": "sess_77777",
+      "parent_span_id": "span_316",
+      "type": "STATE",
+      "span_type": "finalization",
+      "name": "save_final",
+      "start_ts": 1709222720200,
+      "end_ts": 1709222720700,
+      "status": "ok",
+      "attributes": {
+        "latency_ms": 500,
+        "plan_id": "party_123"
+      }
+    }
+  ],
+
+  "artifacts": [
+    {
+      "artifact_id": "art_300",
+      "span_id": "span_300",
+      "kind": "text",
+      "role": "user_input",
+      "content": "Plan a surprise birthday party with budget $1000",
+      "timestamp": 1709222700000
+    },
+    {
+      "artifact_id": "art_301",
+      "span_id": "span_301",
+      "kind": "structured",
+      "role": "plan_generated",
+      "content": {
+        "subtasks": [
+          "find_venue",
+          "find_catering",
+          "find_entertainment",
+          "create_guest_list",
+          "calculate_budget"
+        ],
+        "parallel_groups": [
+          ["find_venue", "find_catering", "find_entertainment"],
+          ["create_guest_list", "calculate_budget"]
+        ]
+      },
+      "timestamp": 1709222700600
+    },
+    {
+      "artifact_id": "art_302",
+      "span_id": "span_302",
+      "kind": "structured",
+      "role": "tool_output",
+      "content": {
+        "venues": [
+          {"name": "The Loft", "price": 250, "available": true},
+          {"name": "Garden Bistro", "price": 280, "available": false}
+        ]
+      },
+      "timestamp": 1709222704600
+    },
+    {
+      "artifact_id": "art_303",
+      "span_id": "span_303",
+      "kind": "structured",
+      "role": "tool_output",
+      "content": {
+        "caterers": [
+          {"name": "Food Fusion", "price_per_person": 25, "menu": "fusion"},
+          {"name": "Classic Catering", "price_per_person": 30, "menu": "traditional"}
+        ]
+      },
+      "timestamp": 1709222703600
+    },
+    {
+      "artifact_id": "art_304",
+      "span_id": "span_304",
+      "kind": "structured",
+      "role": "tool_output",
+      "content": {
+        "options": [
+          {"type": "DJ", "price": 150, "available": true},
+          {"type": "Live Band", "price": 250, "available": false}
+        ]
+      },
+      "timestamp": 1709222704600
+    },
+    {
+      "artifact_id": "art_305",
+      "span_id": "span_305",
+      "kind": "structured",
+      "role": "tool_output",
+      "content": {
+        "guests": ["Alice", "Bob", "Charlie", "Diana"],
+        "count": 4
+      },
+      "timestamp": 1709222701600
+    },
+    {
+      "artifact_id": "art_306",
+      "span_id": "span_306",
+      "kind": "structured",
+      "role": "analysis",
+      "content": {
+        "total": 900,
+        "remaining": 100,
+        "warnings": ["catering over budget"]
+      },
+      "timestamp": 1709222702600
+    },
+    {
+      "artifact_id": "art_307",
+      "span_id": "span_307",
+      "kind": "structured",
+      "role": "plan_generated",
+      "content": {
+        "adjustments": [
+          {"agent": "find_catering", "adjustment": "reduce by 50"},
+          {"agent": "find_entertainment", "adjustment": "increase by 50"}
+        ]
+      },
+      "timestamp": 1709222704600
+    },
+    {
+      "artifact_id": "art_308",
+      "span_id": "span_308",
+      "kind": "structured",
+      "role": "tool_output",
+      "content": {
+        "revised_catering": {"name": "Food Fusion", "price_per_person": 22, "menu": "simplified"}
+      },
+      "timestamp": 1709222705600
+    },
+    {
+      "artifact_id": "art_309",
+      "span_id": "span_309",
+      "kind": "structured",
+      "role": "tool_output",
+      "content": {
+        "revised_entertainment": {"type": "DJ + Photo Booth", "price": 220}
+      },
+      "timestamp": 1709222706600
+    },
+    {
+      "artifact_id": "art_310",
+      "span_id": "span_310",
+      "kind": "structured",
+      "role": "analysis",
+      "content": {
+        "final_total": 970,
+        "remaining": 30,
+        "feasible": true
+      },
+      "timestamp": 1709222707100
+    },
+    {
+      "artifact_id": "art_311",
+      "span_id": "span_311",
+      "kind": "text",
+      "role": "assistant_output",
+      "content": "Complete party plan with timeline...",
+      "timestamp": 1709222711100,
+      "blob_path": "blobs/party_plan_311.txt"
+    },
+    {
+      "artifact_id": "art_312",
+      "span_id": "span_312",
+      "kind": "text",
+      "role": "user_input",
+      "content": "Can we add a cake and reduce catering?",
+      "timestamp": 1709222712200
+    },
+    {
+      "artifact_id": "art_313",
+      "span_id": "span_313",
+      "kind": "structured",
+      "role": "analysis",
+      "content": {
+        "needs_replanning": true,
+        "affected_components": ["catering"]
+      },
+      "timestamp": 1709222712700
+    },
+    {
+      "artifact_id": "art_314",
+      "span_id": "span_314",
+      "kind": "structured",
+      "role": "plan_generated",
+      "content": {
+        "replanning_needed": true,
+        "cycle_count": 2,
+        "warning": "approaching_budget_limit"
+      },
+      "timestamp": 1709222713200
+    },
+    {
+      "artifact_id": "art_315",
+      "span_id": "span_315",
+      "kind": "structured",
+      "role": "tool_output",
+      "content": {
+        "final_catering": {"catering": 300, "cake": 30, "total": 330}
+      },
+      "timestamp": 1709222716200
+    },
+    {
+      "artifact_id": "art_316",
+      "span_id": "span_316",
+      "kind": "text",
+      "role": "assistant_output",
+      "content": "Optimized party plan with cake...",
+      "timestamp": 1709222720200,
+      "blob_path": "blobs/final_plan_316.txt"
+    },
+    {
+      "artifact_id": "art_317",
+      "span_id": "span_317",
+      "kind": "structured",
+      "role": "storage_receipt",
+      "content": {
+        "saved": true,
+        "plan_id": "party_123"
+      },
+      "timestamp": 1709222720700
+    }
+  ]
+}

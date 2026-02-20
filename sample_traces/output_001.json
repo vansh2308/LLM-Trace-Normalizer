@@ -1,0 +1,212 @@
+{
+  "spans": [
+    {
+      "span_id": "span_1",
+      "session_id": "sess_98765",
+      "parent_span_id": null,
+      "type": "USER",
+      "span_type": "execution",
+      "name": "user_input",
+      "start_ts": 1709222400000,
+      "end_ts": 1709222400100,
+      "status": "ok",
+      "attributes": {}
+    },
+    {
+      "span_id": "span_2",
+      "session_id": "sess_98765",
+      "parent_span_id": "span_1",
+      "type": "CONTROL",
+      "span_type": "planning",
+      "name": "planner",
+      "start_ts": 1709222400100,
+      "end_ts": 1709222400500,
+      "status": "ok",
+      "attributes": {
+        "plan_steps": 4
+      }
+    },
+    {
+      "span_id": "span_3",
+      "session_id": "sess_98765",
+      "parent_span_id": "span_2",
+      "type": "TOOL",
+      "span_type": "retrieval",
+      "name": "arxiv_search",
+      "start_ts": 1709222400500,
+      "end_ts": 1709222403500,
+      "status": "ok",
+      "attributes": {
+        "tool": "arxiv_search",
+        "tokens": 150,
+        "latency_ms": 3000
+      }
+    },
+    {
+      "span_id": "span_4",
+      "session_id": "sess_98765",
+      "parent_span_id": "span_2",
+      "type": "TOOL",
+      "span_type": "retrieval",
+      "name": "news_api",
+      "start_ts": 1709222400600,
+      "end_ts": 1709222404600,
+      "status": "ok",
+      "attributes": {
+        "tool": "news_api",
+        "latency_ms": 4000
+      }
+    },
+    {
+      "span_id": "span_5",
+      "session_id": "sess_98765",
+      "parent_span_id": "span_2",
+      "type": "LLM",
+      "span_type": "execution",
+      "name": "analyze_papers",
+      "start_ts": 1709222404600,
+      "end_ts": 1709222408600,
+      "status": "ok",
+      "attributes": {
+        "model": "gpt-4",
+        "tokens": 850,
+        "latency_ms": 4000,
+        "temperature": 0.3
+      }
+    },
+    {
+      "span_id": "span_6",
+      "session_id": "sess_98765",
+      "parent_span_id": "span_2",
+      "type": "LLM",
+      "span_type": "finalization",
+      "name": "generate_summary",
+      "start_ts": 1709222408600,
+      "end_ts": 1709222412600,
+      "status": "ok",
+      "attributes": {
+        "model": "gpt-4",
+        "tokens": 650,
+        "latency_ms": 4000
+      }
+    },
+    {
+      "span_id": "span_7",
+      "session_id": "sess_98765",
+      "parent_span_id": "span_6",
+      "type": "CONTROL",
+      "span_type": "verification",
+      "name": "quality_check",
+      "start_ts": 1709222412600,
+      "end_ts": 1709222413100,
+      "status": "ok",
+      "attributes": {
+        "quality_score": 0.75,
+        "latency_ms": 500
+      }
+    },
+    {
+      "span_id": "span_8",
+      "session_id": "sess_98765",
+      "parent_span_id": "span_7",
+      "type": "LLM",
+      "span_type": "execution",
+      "name": "retry_with_better_context",
+      "start_ts": 1709222413100,
+      "end_ts": 1709222417100,
+      "status": "ok",
+      "attributes": {
+        "model": "gpt-4",
+        "tokens": 720,
+        "latency_ms": 4000,
+        "retry_reason": "quality_check_failed",
+        "retry_of": "span_6"
+      }
+    }
+  ],
+  
+  "artifacts": [
+    {
+      "artifact_id": "art_1",
+      "span_id": "span_1",
+      "kind": "text",
+      "role": "user_input",
+      "content": "Research quantum computing breakthroughs in 2024 and summarize",
+      "timestamp": 1709222400000,
+      "blob_path": null
+    },
+    {
+      "artifact_id": "art_2",
+      "span_id": "span_2",
+      "kind": "structured",
+      "role": "plan_generated",
+      "content": {
+        "plan": [
+          "search_recent_quantum_papers",
+          "search_tech_news",
+          "analyze_findings",
+          "generate_summary"
+        ]
+      },
+      "timestamp": 1709222400500,
+      "blob_path": null
+    },
+    {
+      "artifact_id": "art_3",
+      "span_id": "span_3",
+      "kind": "text",
+      "role": "tool_output",
+      "content": "Found 5 papers including 'Quantum Supremacy in 2024: New Milestones' by Chen et al.",
+      "timestamp": 1709222403500,
+      "blob_path": "blobs/papers_run3.json"
+    },
+    {
+      "artifact_id": "art_4",
+      "span_id": "span_4",
+      "kind": "text",
+      "role": "tool_output",
+      "content": "TechCrunch: Google's Willow Quantum Chip announcement",
+      "timestamp": 1709222404600,
+      "blob_path": "blobs/news_run4.json"
+    },
+    {
+      "artifact_id": "art_5",
+      "span_id": "span_5",
+      "kind": "text",
+      "role": "assistant_output",
+      "content": "Key breakthroughs include...",
+      "timestamp": 1709222408600,
+      "blob_path": "blobs/analysis_run5.txt"
+    },
+    {
+      "artifact_id": "art_6",
+      "span_id": "span_6",
+      "kind": "text",
+      "role": "assistant_output",
+      "content": "Final summary...",
+      "timestamp": 1709222412600,
+      "blob_path": "blobs/summary_run6.txt"
+    },
+    {
+      "artifact_id": "art_7",
+      "span_id": "span_7",
+      "kind": "structured",
+      "role": "critique",
+      "content": {
+        "quality_score": 0.75,
+        "issues": ["missing_citations", "too_technical"]
+      },
+      "timestamp": 1709222413100,
+      "blob_path": null
+    },
+    {
+      "artifact_id": "art_8",
+      "span_id": "span_8",
+      "kind": "text",
+      "role": "assistant_output",
+      "content": "Improved summary with citations...",
+      "timestamp": 1709222417100,
+      "blob_path": "blobs/improved_summary_run8.txt"
+    }
+  ]
+}

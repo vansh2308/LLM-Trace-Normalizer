@@ -1,0 +1,314 @@
+{
+  "session_id": "sess_77777",
+  "runs": [
+    {
+      "id": "run_300",
+      "name": "user_task",
+      "run_type": "user",
+      "start_time": 1709222700000,
+      "end_time": 1709222700100,
+      "inputs": {
+        "message": "Plan a surprise birthday party with budget $1000"
+      },
+      "outputs": {},
+      "parent_run_id": null
+    },
+    {
+      "id": "run_301",
+      "name": "orchestrator",
+      "run_type": "chain",
+      "start_time": 1709222700100,
+      "end_time": 1709222700600,
+      "inputs": {
+        "task": "party_planning",
+        "budget": 1000
+      },
+      "outputs": {
+        "subtasks": [
+          "find_venue",
+          "find_catering",
+          "find_entertainment",
+          "create_guest_list",
+          "calculate_budget"
+        ],
+        "parallel_groups": [
+          ["find_venue", "find_catering", "find_entertainment"],
+          ["create_guest_list", "calculate_budget"]
+        ]
+      },
+      "parent_run_id": "run_300"
+    },
+    {
+      "id": "run_302",
+      "name": "find_venue",
+      "run_type": "agent",
+      "start_time": 1709222700600,
+      "end_time": 1709222704600,
+      "inputs": {
+        "budget_part": 300,
+        "requirements": "20 people, private room"
+      },
+      "outputs": {
+        "venues": [
+          {"name": "The Loft", "price": 250, "available": true},
+          {"name": "Garden Bistro", "price": 280, "available": false}
+        ]
+      },
+      "parent_run_id": "run_301"
+    },
+    {
+      "id": "run_303",
+      "name": "find_catering",
+      "run_type": "agent",
+      "start_time": 1709222700600,
+      "end_time": 1709222703600,
+      "inputs": {
+        "budget_part": 400,
+        "preferences": "varied cuisine"
+      },
+      "outputs": {
+        "caterers": [
+          {"name": "Food Fusion", "price_per_person": 25, "menu": "fusion"},
+          {"name": "Classic Catering", "price_per_person": 30, "menu": "traditional"}
+        ]
+      },
+      "parent_run_id": "run_301"
+    },
+    {
+      "id": "run_304",
+      "name": "find_entertainment",
+      "run_type": "agent",
+      "start_time": 1709222700600,
+      "end_time": 1709222704600,
+      "inputs": {
+        "budget_part": 200
+      },
+      "outputs": {
+        "options": [
+          {"type": "DJ", "price": 150, "available": true},
+          {"type": "Live Band", "price": 250, "available": false}
+        ]
+      },
+      "parent_run_id": "run_301"
+    },
+    {
+      "id": "run_305",
+      "name": "create_guest_list",
+      "run_type": "agent",
+      "start_time": 1709222700600,
+      "end_time": 1709222701600,
+      "inputs": {},
+      "outputs": {
+        "guests": ["Alice", "Bob", "Charlie", "Diana"],
+        "count": 4
+      },
+      "parent_run_id": "run_301"
+    },
+    {
+      "id": "run_306",
+      "name": "calculate_budget",
+      "run_type": "agent",
+      "start_time": 1709222700600,
+      "end_time": 1709222702600,
+      "inputs": {
+        "subtotals": [
+          {"find_venue": 250},
+          {"find_catering": 500},
+          {"find_entertainment": 150}
+        ]
+      },
+      "outputs": {
+        "total": 900,
+        "remaining": 100,
+        "warnings": ["catering over budget"]
+      },
+      "parent_run_id": "run_301"
+    },
+    {
+      "id": "run_307",
+      "name": "budget_negotiation",
+      "run_type": "chain",
+      "start_time": 1709222702600,
+      "end_time": 1709222704600,
+      "inputs": {
+        "current_budget": 900,
+        "max_budget": 1000,
+        "constraints": {"catering_over": 100}
+      },
+      "outputs": {
+        "adjustments": [
+          {"agent": "find_catering", "adjustment": "reduce by 50"},
+          {"agent": "find_entertainment", "adjustment": "increase by 50"}
+        ]
+      },
+      "parent_run_id": "run_306"
+    },
+    {
+      "id": "run_308",
+      "name": "adjust_catering",
+      "run_type": "agent",
+      "start_time": 1709222704600,
+      "end_time": 1709222705600,
+      "inputs": {
+        "previous": {},
+        "new_budget": 350,
+        "constraint": "reduce cost"
+      },
+      "outputs": {
+        "revised_catering": {"name": "Food Fusion", "price_per_person": 22, "menu": "simplified"}
+      },
+      "parent_run_id": "run_307"
+    },
+    {
+      "id": "run_309",
+      "name": "adjust_entertainment",
+      "run_type": "agent",
+      "start_time": 1709222704600,
+      "end_time": 1709222706600,
+      "inputs": {
+        "previous": {},
+        "new_budget": 250,
+        "constraint": "enhance experience"
+      },
+      "outputs": {
+        "revised_entertainment": {"type": "DJ + Photo Booth", "price": 220}
+      },
+      "parent_run_id": "run_307"
+    },
+    {
+      "id": "run_310",
+      "name": "recalculate_final",
+      "run_type": "agent",
+      "start_time": 1709222706600,
+      "end_time": 1709222707100,
+      "inputs": {
+        "updated_values": {
+          "venue": 250,
+          "catering": 350,
+          "entertainment": 220,
+          "guest_count": 4
+        }
+      },
+      "outputs": {
+        "final_total": 970,
+        "remaining": 30,
+        "feasible": true
+      },
+      "parent_run_id": "run_307"
+    },
+    {
+      "id": "run_311",
+      "name": "generate_party_plan",
+      "run_type": "llm",
+      "start_time": 1709222707100,
+      "end_time": 1709222711100,
+      "inputs": {
+        "all_decisions": {},
+        "prompt": "Create comprehensive party plan"
+      },
+      "outputs": {
+        "plan": "Complete party plan with timeline..."
+      },
+      "parent_run_id": "run_310",
+      "metadata": {
+        "model": "gpt-4",
+        "tokens": 1150
+      }
+    },
+    {
+      "id": "run_312",
+      "name": "user_feedback_loop",
+      "run_type": "user",
+      "start_time": 1709222712100,
+      "end_time": 1709222712200,
+      "inputs": {
+        "message": "Can we add a cake and reduce catering?"
+      },
+      "outputs": {},
+      "parent_run_id": "run_311"
+    },
+    {
+      "id": "run_313",
+      "name": "modify_budget_cycle",
+      "run_type": "chain",
+      "start_time": 1709222712200,
+      "end_time": 1709222712700,
+      "inputs": {
+        "new_request": "add_cake",
+        "current_plan": {}
+      },
+      "outputs": {
+        "needs_replanning": true,
+        "affected_components": ["catering"]
+      },
+      "parent_run_id": "run_312"
+    },
+    {
+      "id": "run_314",
+      "name": "cycle_back_to_planning",
+      "run_type": "chain",
+      "start_time": 1709222712700,
+      "end_time": 1709222713200,
+      "inputs": {
+        "original_context": {},
+        "modifications": {"catering": "reduce by 50, add cake 30"}
+      },
+      "outputs": {
+        "replanning_needed": true,
+        "cycle_count": 2,
+        "warning": "approaching_budget_limit"
+      },
+      "parent_run_id": "run_313"
+    },
+    {
+      "id": "run_315",
+      "name": "replan_catering",
+      "run_type": "agent",
+      "start_time": 1709222713200,
+      "end_time": 1709222716200,
+      "inputs": {
+        "original": {},
+        "new_constraints": "reduce 50, include cake"
+      },
+      "outputs": {
+        "final_catering": {"catering": 300, "cake": 30, "total": 330}
+      },
+      "parent_run_id": "run_314"
+    },
+    {
+      "id": "run_316",
+      "name": "final_plan",
+      "run_type": "llm",
+      "start_time": 1709222716200,
+      "end_time": 1709222720200,
+      "inputs": {
+        "all_revisions": {},
+        "cycle_warning": "approaching_budget_limit"
+      },
+      "outputs": {
+        "final_plan": "Optimized party plan with cake..."
+      },
+      "parent_run_id": "run_315",
+      "metadata": {
+        "model": "gpt-4",
+        "tokens": 980,
+        "cycle_count": 2
+      }
+    },
+    {
+      "id": "run_317",
+      "name": "save_final",
+      "run_type": "state",
+      "start_time": 1709222720200,
+      "end_time": 1709222720700,
+      "inputs": {
+        "plan": "Optimized party plan..."
+      },
+      "outputs": {
+        "saved": true,
+        "plan_id": "party_123"
+      },
+      "parent_run_id": "run_316"
+    }
+  ]
+}

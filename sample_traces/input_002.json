@@ -1,0 +1,190 @@
+{
+  "session_id": "sess_12345",
+  "runs": [
+    {
+      "id": "run_100",
+      "name": "user_query",
+      "run_type": "user",
+      "start_time": 1709222500000,
+      "end_time": 1709222500100,
+      "inputs": {
+        "message": "I need help with my recent order #ORD-7890, it hasn't arrived"
+      },
+      "outputs": {},
+      "parent_run_id": null
+    },
+    {
+      "id": "run_101",
+      "name": "intent_classifier",
+      "run_type": "llm",
+      "start_time": 1709222500100,
+      "end_time": 1709222501100,
+      "inputs": {
+        "text": "I need help with my recent order #ORD-7890, it hasn't arrived"
+      },
+      "outputs": {
+        "intent": "order_status",
+        "entities": {
+          "order_id": "ORD-7890",
+          "issue": "delayed_delivery"
+        },
+        "confidence": 0.92
+      },
+      "parent_run_id": "run_100",
+      "metadata": {
+        "model": "claude-3",
+        "tokens": 120
+      }
+    },
+    {
+      "id": "run_102",
+      "name": "check_order_status",
+      "run_type": "tool",
+      "tool": "order_api",
+      "start_time": 1709222501100,
+      "end_time": 1709222502100,
+      "inputs": {
+        "order_id": "ORD-7890"
+      },
+      "outputs": {
+        "status": "error",
+        "error": "API timeout after 3s"
+      },
+      "parent_run_id": "run_101",
+      "metadata": {
+        "status": "error",
+        "error_type": "timeout"
+      }
+    },
+    {
+      "id": "run_103",
+      "name": "check_order_retry_1",
+      "run_type": "tool",
+      "tool": "order_api",
+      "start_time": 1709222503100,
+      "end_time": 1709222504100,
+      "inputs": {
+        "order_id": "ORD-7890",
+        "retry_count": 1
+      },
+      "outputs": {
+        "status": "error",
+        "error": "API rate limit exceeded"
+      },
+      "parent_run_id": "run_101",
+      "metadata": {
+        "status": "error",
+        "error_type": "rate_limit",
+        "retry_of": "run_102"
+      }
+    },
+    {
+      "id": "run_104",
+      "name": "fallback_to_database",
+      "run_type": "tool",
+      "tool": "database_query",
+      "start_time": 1709222505100,
+      "end_time": 1709222506100,
+      "inputs": {
+        "query": "SELECT * FROM orders WHERE order_id = 'ORD-7890'",
+        "fallback_reason": "api_failure"
+      },
+      "outputs": {
+        "order": {
+          "id": "ORD-7890",
+          "status": "shipped",
+          "tracking_number": "TRK-456",
+          "estimated_delivery": "2024-02-25"
+        }
+      },
+      "parent_run_id": "run_101"
+    },
+    {
+      "id": "run_105",
+      "name": "check_tracking",
+      "run_type": "tool",
+      "tool": "tracking_api",
+      "start_time": 1709222506100,
+      "end_time": 1709222507100,
+      "inputs": {
+        "tracking_number": "TRK-456"
+      },
+      "outputs": {
+        "status": "delivered",
+        "delivery_date": "2024-02-24",
+        "signature": "J.SMITH"
+      },
+      "parent_run_id": "run_104"
+    },
+    {
+      "id": "run_106",
+      "name": "analyze_discrepancy",
+      "run_type": "llm",
+      "start_time": 1709222507100,
+      "end_time": 1709222508100,
+      "inputs": {
+        "user_claim": "order hasn't arrived",
+        "actual_status": "delivered",
+        "prompt": "Analyze why user might think order not delivered"
+      },
+      "outputs": {
+        "analysis": "Package shows delivered, possible stolen or neighbor received",
+        "suggestions": ["check_with_neighbors", "file_claim"]
+      },
+      "parent_run_id": "run_105",
+      "metadata": {
+        "model": "gpt-3.5",
+        "tokens": 180
+      }
+    },
+    {
+      "id": "run_107",
+      "name": "generate_response",
+      "run_type": "llm",
+      "start_time": 1709222508100,
+      "end_time": 1709222509100,
+      "inputs": {
+        "context": "Package delivered but user claims not received",
+        "analysis": "Package shows delivered..."
+      },
+      "outputs": {
+        "response": "I can see your order ORD-7890 was delivered yesterday. Would you like me to help you file a claim?"
+      },
+      "parent_run_id": "run_106",
+      "metadata": {
+        "model": "claude-3",
+        "tokens": 210
+      }
+    },
+    {
+      "id": "run_108",
+      "name": "user_confirmation",
+      "run_type": "user",
+      "start_time": 1709222510100,
+      "end_time": 1709222510200,
+      "inputs": {
+        "message": "Yes, please help file a claim"
+      },
+      "outputs": {},
+      "parent_run_id": "run_107"
+    },
+    {
+      "id": "run_109",
+      "name": "file_claim",
+      "run_type": "tool",
+      "tool": "claims_api",
+      "start_time": 1709222510200,
+      "end_time": 1709222511200,
+      "inputs": {
+        "order_id": "ORD-7890",
+        "claim_type": "non_receipt",
+        "user_confirmed": true
+      },
+      "outputs": {
+        "claim_number": "CLM-5555",
+        "status": "submitted"
+      },
+      "parent_run_id": "run_108"
+    }
+  ]
+}

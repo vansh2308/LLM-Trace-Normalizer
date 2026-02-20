@@ -1,0 +1,297 @@
+{
+  "spans": [
+    {
+      "span_id": "span_200",
+      "session_id": "sess_54321",
+      "parent_span_id": null,
+      "type": "USER",
+      "span_type": "execution",
+      "name": "user_query",
+      "start_ts": 1709222600000,
+      "end_ts": 1709222600100,
+      "status": "ok",
+      "attributes": {}
+    },
+    {
+      "span_id": "span_201",
+      "session_id": "sess_54321",
+      "parent_span_id": "span_200",
+      "type": "LLM",
+      "span_type": "planning",
+      "name": "query_analyzer",
+      "start_ts": 1709222600100,
+      "end_ts": 1709222601100,
+      "status": "ok",
+      "attributes": {
+        "model": "gpt-4",
+        "tokens": 95,
+        "latency_ms": 1000,
+        "query_type": "technical_explanation",
+        "complexity": "advanced"
+      }
+    },
+    {
+      "span_id": "span_202",
+      "session_id": "sess_54321",
+      "parent_span_id": "span_201",
+      "type": "TOOL",
+      "span_type": "retrieval",
+      "name": "semantic_scholar",
+      "start_ts": 1709222601100,
+      "end_ts": 1709222602100,
+      "status": "ok",
+      "attributes": {
+        "tool": "semantic_scholar",
+        "latency_ms": 1000,
+        "result_count": 2
+      }
+    },
+    {
+      "span_id": "span_203",
+      "session_id": "sess_54321",
+      "parent_span_id": "span_201",
+      "type": "TOOL",
+      "span_type": "retrieval",
+      "name": "github_search",
+      "start_ts": 1709222601200,
+      "end_ts": 1709222602200,
+      "status": "ok",
+      "attributes": {
+        "tool": "github_search",
+        "latency_ms": 1000,
+        "result_count": 1
+      }
+    },
+    {
+      "span_id": "span_204",
+      "session_id": "sess_54321",
+      "parent_span_id": "span_201",
+      "type": "LLM",
+      "span_type": "execution",
+      "name": "generate_initial_explanation",
+      "start_ts": 1709222602200,
+      "end_ts": 1709222606200,
+      "status": "ok",
+      "attributes": {
+        "model": "gpt-4",
+        "tokens": 1250,
+        "latency_ms": 4000
+      }
+    },
+    {
+      "span_id": "span_205",
+      "session_id": "sess_54321",
+      "parent_span_id": "span_204",
+      "type": "LLM",
+      "span_type": "verification",
+      "name": "self_evaluation",
+      "start_ts": 1709222606200,
+      "end_ts": 1709222606700,
+      "status": "ok",
+      "attributes": {
+        "model": "gpt-3.5",
+        "tokens": 320,
+        "latency_ms": 500,
+        "quality_scores": {
+          "accuracy": 0.85,
+          "clarity": 0.70,
+          "examples_quality": 0.60
+        }
+      }
+    },
+    {
+      "span_id": "span_206",
+      "session_id": "sess_54321",
+      "parent_span_id": "span_205",
+      "type": "LLM",
+      "span_type": "execution",
+      "name": "refine_with_better_examples",
+      "start_ts": 1709222606700,
+      "end_ts": 1709222610700,
+      "status": "ok",
+      "attributes": {
+        "model": "gpt-4",
+        "tokens": 980,
+        "latency_ms": 4000,
+        "refinement_cycle": 1,
+        "refinement_reason": "low_examples_quality"
+      }
+    },
+    {
+      "span_id": "span_207",
+      "session_id": "sess_54321",
+      "parent_span_id": "span_206",
+      "type": "LLM",
+      "span_type": "verification",
+      "name": "second_evaluation",
+      "start_ts": 1709222610700,
+      "end_ts": 1709222611200,
+      "status": "ok",
+      "attributes": {
+        "model": "gpt-3.5",
+        "tokens": 280,
+        "latency_ms": 500,
+        "quality_scores": {
+          "accuracy": 0.88,
+          "clarity": 0.85,
+          "examples_quality": 0.90
+        },
+        "improvement_delta": 0.15
+      }
+    },
+    {
+      "span_id": "span_208",
+      "session_id": "sess_54321",
+      "parent_span_id": "span_207",
+      "type": "LLM",
+      "span_type": "execution",
+      "name": "add_math_formulation",
+      "start_ts": 1709222611200,
+      "end_ts": 1709222615200,
+      "status": "ok",
+      "attributes": {
+        "model": "gpt-4",
+        "tokens": 650,
+        "latency_ms": 4000,
+        "refinement_cycle": 2,
+        "refinement_reason": "add_mathematical_content"
+      }
+    },
+    {
+      "span_id": "span_209",
+      "session_id": "sess_54321",
+      "parent_span_id": "span_208",
+      "type": "STATE",
+      "span_type": "finalization",
+      "name": "save_to_knowledge_base",
+      "start_ts": 1709222615200,
+      "end_ts": 1709222615700,
+      "status": "ok",
+      "attributes": {
+        "tool": "database",
+        "latency_ms": 500,
+        "storage_type": "vector_db",
+        "entry_id": "kb_123"
+      }
+    }
+  ],
+
+  "artifacts": [
+    {
+      "artifact_id": "art_200",
+      "span_id": "span_200",
+      "kind": "text",
+      "role": "user_input",
+      "content": "Explain the concept of recursive neural networks with examples",
+      "timestamp": 1709222600000
+    },
+    {
+      "artifact_id": "art_201",
+      "span_id": "span_201",
+      "kind": "structured",
+      "role": "query_analysis",
+      "content": {
+        "query_type": "technical_explanation",
+        "key_concepts": ["recursive_neural_networks", "tree_structures", "nlp"],
+        "complexity": "advanced"
+      },
+      "timestamp": 1709222601100
+    },
+    {
+      "artifact_id": "art_202",
+      "span_id": "span_202",
+      "kind": "doc_ref",
+      "role": "retrieved_documents",
+      "content": {
+        "papers": [
+          {"id": "paper1", "title": "Recursive Deep Models...", "relevance": 0.95},
+          {"id": "paper2", "title": "Tree-Structured LSTM...", "relevance": 0.88}
+        ]
+      },
+      "timestamp": 1709222602100,
+      "blob_path": "blobs/papers_202.json"
+    },
+    {
+      "artifact_id": "art_203",
+      "span_id": "span_203",
+      "kind": "doc_ref",
+      "role": "code_examples",
+      "content": {
+        "repos": [
+          {"url": "github.com/example/recursive-nn", "stars": 450}
+        ]
+      },
+      "timestamp": 1709222602200,
+      "blob_path": "blobs/code_203.json"
+    },
+    {
+      "artifact_id": "art_204",
+      "span_id": "span_204",
+      "kind": "text",
+      "role": "assistant_output",
+      "content": "Recursive Neural Networks operate on tree structures...",
+      "timestamp": 1709222606200,
+      "blob_path": "blobs/explanation_204.txt"
+    },
+    {
+      "artifact_id": "art_205",
+      "span_id": "span_205",
+      "kind": "structured",
+      "role": "critique",
+      "content": {
+        "scores": {
+          "accuracy": 0.85,
+          "clarity": 0.70,
+          "examples_quality": 0.60
+        },
+        "feedback": "Examples need more practical applications, clarity could be improved"
+      },
+      "timestamp": 1709222606700
+    },
+    {
+      "artifact_id": "art_206",
+      "span_id": "span_206",
+      "kind": "text",
+      "role": "assistant_output",
+      "content": "RvNNs are used in sentiment analysis of sentences...",
+      "timestamp": 1709222610700,
+      "blob_path": "blobs/refined_206.txt"
+    },
+    {
+      "artifact_id": "art_207",
+      "span_id": "span_207",
+      "kind": "structured",
+      "role": "critique",
+      "content": {
+        "scores": {
+          "accuracy": 0.88,
+          "clarity": 0.85,
+          "examples_quality": 0.90
+        },
+        "feedback": "Much better, consider adding mathematical formulation"
+      },
+      "timestamp": 1709222611200
+    },
+    {
+      "artifact_id": "art_208",
+      "span_id": "span_208",
+      "kind": "text",
+      "role": "assistant_output",
+      "content": "Complete explanation with mathematical formulation...",
+      "timestamp": 1709222615200,
+      "blob_path": "blobs/final_208.txt"
+    },
+    {
+      "artifact_id": "art_209",
+      "span_id": "span_209",
+      "kind": "structured",
+      "role": "storage_receipt",
+      "content": {
+        "entry_id": "kb_123",
+        "status": "saved",
+        "tags": ["rvnn", "tutorial", "refined"]
+      },
+      "timestamp": 1709222615700
+    }
+  ]
+}

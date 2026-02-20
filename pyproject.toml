@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-trace-normalizer"
+version = "0.1.0"
+description = "Deterministic LLM trace normalizer for LangGraph - extracts spans and artifacts"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "LLM Trace Team"}
+]
+
+dependencies = [
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "langgraph>=0.1.0",
+    "langchain-core>=0.1.0",
+    "sentence-transformers>=2.2.0",
+    "faiss-cpu>=1.7.0",
+    "numpy>=1.24.0",
+    "python-dateutil>=2.8.0",
+    "pytz>=2024.1",
+    "networkx>=3.0.0",
+    "python-json-logger>=2.0.0",
+    "loguru>=0.7.0",
+    "msgpack>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-mock>=3.10.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+    "ipython>=8.0.0",
+    "notebook>=7.0.0",
+]
+
+gpu = [
+    "faiss-gpu>=1.7.0",
+]
+
+[project.urls]
+repository = "https://github.com/your-org/llm-trace-normalizer"
+documentation = "https://docs.your-org.com/llm-trace-normalizer"
+
+[tool.setuptools]
+packages = ["llm_trace_normalizer"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.mypy]
+python_version = "3.11"
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+strict_optional = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--cov=src/llm_trace_normalizer --cov-report=html --cov-report=term"
+
+[tool.coverage.run]
+source = ["src/llm_trace_normalizer"]

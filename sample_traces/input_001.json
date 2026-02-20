@@ -1,0 +1,153 @@
+{
+  "session_id": "sess_98765",
+  "runs": [
+    {
+      "id": "run_1",
+      "name": "user_input",
+      "run_type": "user",
+      "start_time": 1709222400000,
+      "end_time": 1709222400100,
+      "inputs": {
+        "message": "Research quantum computing breakthroughs in 2024 and summarize"
+      },
+      "outputs": {},
+      "parent_run_id": null
+    },
+    {
+      "id": "run_2",
+      "name": "planner",
+      "run_type": "chain",
+      "start_time": 1709222400100,
+      "end_time": 1709222400500,
+      "inputs": {
+        "input": "Research quantum computing breakthroughs in 2024 and summarize"
+      },
+      "outputs": {
+        "plan": [
+          "search_recent_quantum_papers",
+          "search_tech_news",
+          "analyze_findings",
+          "generate_summary"
+        ]
+      },
+      "parent_run_id": "run_1"
+    },
+    {
+      "id": "run_3",
+      "name": "search_papers",
+      "run_type": "tool",
+      "tool": "arxiv_search",
+      "start_time": 1709222400500,
+      "end_time": 1709222403500,
+      "inputs": {
+        "query": "quantum computing breakthroughs 2024",
+        "max_results": 5
+      },
+      "outputs": {
+        "results": [
+          {
+            "title": "Quantum Supremacy in 2024: New Milestones",
+            "authors": ["Chen et al."],
+            "summary": "Demonstrated 1000-qubit processor..."
+          }
+        ]
+      },
+      "parent_run_id": "run_2",
+      "metadata": {
+        "tokens": 150,
+        "status": "success"
+      }
+    },
+    {
+      "id": "run_4",
+      "name": "search_news",
+      "run_type": "tool",
+      "tool": "news_api",
+      "start_time": 1709222400600,
+      "end_time": 1709222404600,
+      "inputs": {
+        "query": "quantum computing 2024 breakthroughs"
+      },
+      "outputs": {
+        "articles": [
+          {
+            "title": "Google's Willow Quantum Chip",
+            "source": "TechCrunch"
+          }
+        ]
+      },
+      "parent_run_id": "run_2"
+    },
+    {
+      "id": "run_5",
+      "name": "analyze_papers",
+      "run_type": "llm",
+      "start_time": 1709222404600,
+      "end_time": 1709222408600,
+      "inputs": {
+        "prompt": "Analyze these research papers: ..."
+      },
+      "outputs": {
+        "response": "Key breakthroughs include..."
+      },
+      "parent_run_id": "run_2",
+      "metadata": {
+        "model": "gpt-4",
+        "tokens": 850,
+        "temperature": 0.3
+      }
+    },
+    {
+      "id": "run_6",
+      "name": "generate_summary",
+      "run_type": "llm",
+      "start_time": 1709222408600,
+      "end_time": 1709222412600,
+      "inputs": {
+        "prompt": "Create executive summary from analysis..."
+      },
+      "outputs": {
+        "response": "Final summary..."
+      },
+      "parent_run_id": "run_2",
+      "metadata": {
+        "model": "gpt-4",
+        "tokens": 650
+      }
+    },
+    {
+      "id": "run_7",
+      "name": "quality_check",
+      "run_type": "chain",
+      "start_time": 1709222412600,
+      "end_time": 1709222413100,
+      "inputs": {
+        "summary": "Final summary..."
+      },
+      "outputs": {
+        "quality_score": 0.75,
+        "issues": ["missing_citations", "too_technical"]
+      },
+      "parent_run_id": "run_6"
+    },
+    {
+      "id": "run_8",
+      "name": "retry_with_better_context",
+      "run_type": "llm",
+      "start_time": 1709222413100,
+      "end_time": 1709222417100,
+      "inputs": {
+        "prompt": "Rewrite summary with citations and simpler language..."
+      },
+      "outputs": {
+        "response": "Improved summary with citations..."
+      },
+      "parent_run_id": "run_7",
+      "metadata": {
+        "model": "gpt-4",
+        "tokens": 720,
+        "retry_reason": "quality_check_failed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "spans": [
+    {
+      "span_id": "span_100",
+      "session_id": "sess_12345",
+      "parent_span_id": null,
+      "type": "USER",
+      "span_type": "execution",
+      "name": "user_query",
+      "start_ts": 1709222500000,
+      "end_ts": 1709222500100,
+      "status": "ok",
+      "attributes": {}
+    },
+    {
+      "span_id": "span_101",
+      "session_id": "sess_12345",
+      "parent_span_id": "span_100",
+      "type": "LLM",
+      "span_type": "execution",
+      "name": "intent_classifier",
+      "start_ts": 1709222500100,
+      "end_ts": 1709222501100,
+      "status": "ok",
+      "attributes": {
+        "model": "claude-3",
+        "tokens": 120,
+        "latency_ms": 1000,
+        "intent": "order_status",
+        "confidence": 0.92
+      }
+    },
+    {
+      "span_id": "span_102",
+      "session_id": "sess_12345",
+      "parent_span_id": "span_101",
+      "type": "TOOL",
+      "span_type": "execution",
+      "name": "check_order_status",
+      "start_ts": 1709222501100,
+      "end_ts": 1709222502100,
+      "status": "error",
+      "attributes": {
+        "tool": "order_api",
+        "latency_ms": 1000,
+        "error_type": "timeout"
+      }
+    },
+    {
+      "span_id": "span_103",
+      "session_id": "sess_12345",
+      "parent_span_id": "span_101",
+      "type": "TOOL",
+      "span_type": "execution",
+      "name": "check_order_retry_1",
+      "start_ts": 1709222503100,
+      "end_ts": 1709222504100,
+      "status": "error",
+      "attributes": {
+        "tool": "order_api",
+        "latency_ms": 1000,
+        "error_type": "rate_limit",
+        "retry_of": "span_102",
+        "retry_count": 1
+      }
+    },
+    {
+      "span_id": "span_104",
+      "session_id": "sess_12345",
+      "parent_span_id": "span_101",
+      "type": "TOOL",
+      "span_type": "execution",
+      "name": "fallback_to_database",
+      "start_ts": 1709222505100,
+      "end_ts": 1709222506100,
+      "status": "ok",
+      "attributes": {
+        "tool": "database_query",
+        "latency_ms": 1000,
+        "fallback_reason": "api_failure",
+        "fallback_for": ["span_102", "span_103"]
+      }
+    },
+    {
+      "span_id": "span_105",
+      "session_id": "sess_12345",
+      "parent_span_id": "span_104",
+      "type": "TOOL",
+      "span_type": "execution",
+      "name": "check_tracking",
+      "start_ts": 1709222506100,
+      "end_ts": 1709222507100,
+      "status": "ok",
+      "attributes": {
+        "tool": "tracking_api",
+        "latency_ms": 1000
+      }
+    },
+    {
+      "span_id": "span_106",
+      "session_id": "sess_12345",
+      "parent_span_id": "span_105",
+      "type": "LLM",
+      "span_type": "execution",
+      "name": "analyze_discrepancy",
+      "start_ts": 1709222507100,
+      "end_ts": 1709222508100,
+      "status": "ok",
+      "attributes": {
+        "model": "gpt-3.5",
+        "tokens": 180,
+        "latency_ms": 1000
+      }
+    },
+    {
+      "span_id": "span_107",
+      "session_id": "sess_12345",
+      "parent_span_id": "span_106",
+      "type": "LLM",
+      "span_type": "finalization",
+      "name": "generate_response",
+      "start_ts": 1709222508100,
+      "end_ts": 1709222509100,
+      "status": "ok",
+      "attributes": {
+        "model": "claude-3",
+        "tokens": 210,
+        "latency_ms": 1000
+      }
+    },
+    {
+      "span_id": "span_108",
+      "session_id": "sess_12345",
+      "parent_span_id": "span_107",
+      "type": "USER",
+      "span_type": "execution",
+      "name": "user_confirmation",
+      "start_ts": 1709222510100,
+      "end_ts": 1709222510200,
+      "status": "ok",
+      "attributes": {}
+    },
+    {
+      "span_id": "span_109",
+      "session_id": "sess_12345",
+      "parent_span_id": "span_108",
+      "type": "TOOL",
+      "span_type": "finalization",
+      "name": "file_claim",
+      "start_ts": 1709222510200,
+      "end_ts": 1709222511200,
+      "status": "ok",
+      "attributes": {
+        "tool": "claims_api",
+        "latency_ms": 1000,
+        "claim_number": "CLM-5555"
+      }
+    }
+  ],
+
+  "artifacts": [
+    {
+      "artifact_id": "art_100",
+      "span_id": "span_100",
+      "kind": "text",
+      "role": "user_input",
+      "content": "I need help with my recent order #ORD-7890, it hasn't arrived",
+      "timestamp": 1709222500000
+    },
+    {
+      "artifact_id": "art_101",
+      "span_id": "span_101",
+      "kind": "structured",
+      "role": "intent_analysis",
+      "content": {
+        "intent": "order_status",
+        "entities": {
+          "order_id": "ORD-7890",
+          "issue": "delayed_delivery"
+        },
+        "confidence": 0.92
+      },
+      "timestamp": 1709222501100
+    },
+    {
+      "artifact_id": "art_102",
+      "span_id": "span_102",
+      "kind": "structured",
+      "role": "error_log",
+      "content": {
+        "error": "API timeout after 3s",
+        "status": "error"
+      },
+      "timestamp": 1709222502100
+    },
+    {
+      "artifact_id": "art_103",
+      "span_id": "span_103",
+      "kind": "structured",
+      "role": "error_log",
+      "content": {
+        "error": "API rate limit exceeded",
+        "status": "error"
+      },
+      "timestamp": 1709222504100
+    },
+    {
+      "artifact_id": "art_104",
+      "span_id": "span_104",
+      "kind": "structured",
+      "role": "tool_output",
+      "content": {
+        "order": {
+          "id": "ORD-7890",
+          "status": "shipped",
+          "tracking_number": "TRK-456",
+          "estimated_delivery": "2024-02-25"
+        }
+      },
+      "timestamp": 1709222506100
+    },
+    {
+      "artifact_id": "art_105",
+      "span_id": "span_105",
+      "kind": "structured",
+      "role": "tool_output",
+      "content": {
+        "status": "delivered",
+        "delivery_date": "2024-02-24",
+        "signature": "J.SMITH"
+      },
+      "timestamp": 1709222507100
+    },
+    {
+      "artifact_id": "art_106",
+      "span_id": "span_106",
+      "kind": "text",
+      "role": "assistant_output",
+      "content": "Analysis: Package shows delivered, possible stolen or neighbor received. Suggestions: check_with_neighbors, file_claim",
+      "timestamp": 1709222508100
+    },
+    {
+      "artifact_id": "art_107",
+      "span_id": "span_107",
+      "kind": "text",
+      "role": "assistant_output",
+      "content": "I can see your order ORD-7890 was delivered yesterday. Would you like me to help you file a claim?",
+      "timestamp": 1709222509100
+    },
+    {
+      "artifact_id": "art_108",
+      "span_id": "span_108",
+      "kind": "text",
+      "role": "user_input",
+      "content": "Yes, please help file a claim",
+      "timestamp": 1709222510200
+    },
+    {
+      "artifact_id": "art_109",
+      "span_id": "span_109",
+      "kind": "structured",
+      "role": "tool_output",
+      "content": {
+        "claim_number": "CLM-5555",
+        "status": "submitted"
+      },
+      "timestamp": 1709222511200
+    }
+  ]
+}
